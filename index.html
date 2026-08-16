@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Casabliss · Panel Consultoría</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#F6F4F1;--surf:#FFFFFF;
+  --beige:#EFEBE5;--sand:#DFD6C9;
+  --warm:#B8734A;--brown:#8A5433;
+  --dark:#1C1917;--ink:#2B2521;
+  --teal:#3EB489;--teal-lt:#EAF7F2;--teal-dk:#1E8A5C;
+  --gold:#E0A02E;--gold-lt:#FDF5E5;--gold-dk:#95650C;
+  --red:#D9503A;--red-lt:#FDF0ED;--red-dk:#9A2A18;
+  --green:#3EB489;--green-lt:#EAF7F2;--green-dk:#1E8A5C;
+  --blue:#2A5BAD;--blue-lt:#EAF0FB;--blue-dk:#1A3A7A;
+  --grey:#867B70;--border:#E3DCD2;--wa:#25D366;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;max-width:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;min-height:100vh;padding-bottom:80px;overflow-x:clip;max-width:100%}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:300;background:var(--dark);display:flex;align-items:center;padding:0 16px;height:52px;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 3px rgba(184,115,74,.25)}
+.tabs-desktop{display:flex;gap:3px;margin-left:26px;flex:1}
+.tab{color:rgba(255,255,255,.55);padding:7px 13px;border-radius:7px;cursor:pointer;font-size:12.5px;font-weight:500;white-space:nowrap;transition:.15s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+.tab.on{color:var(--dark);background:#fff;font-weight:600}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill-cycle{font-family:'DM Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;white-space:nowrap}
+.mob-btn{display:none;color:#fff;cursor:pointer;padding:5px}
+.mob-drop{display:none;position:absolute;top:52px;left:0;right:0;background:var(--dark);padding:6px;z-index:299;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.mob-drop.open{display:block}
+.mob-row{color:rgba(255,255,255,.7);padding:11px 14px;border-radius:7px;font-size:13.5px;cursor:pointer}
+.mob-row.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+
+@media(max-width:860px){
+  .tabs-desktop{display:none}
+  .mob-btn{display:block}
+  .pill-cycle{display:none}
+}
+
+/* LAYOUT */
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 0}
+.page{display:none;animation:fade .25s}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey);margin-bottom:9px}
+h2.sec{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:var(--grey);font-size:13px;margin-bottom:16px}
+.block{margin-bottom:34px}
+
+.card{background:var(--surf);border:1px solid var(--border);border-radius:13px;padding:17px}
+.grid{display:grid;gap:11px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* KPI */
+.kpi{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi-l{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.kpi-v{font-size:25px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.kpi-n{font-size:11.5px;color:var(--grey);margin-top:5px;line-height:1.4}
+.kpi.good{border-color:#BDE3D2;background:var(--teal-lt)}
+.kpi.good .kpi-v{color:var(--teal-dk)}
+.kpi.warn{border-color:#F2DBA8;background:var(--gold-lt)}
+.kpi.warn .kpi-v{color:var(--gold-dk)}
+.kpi.bad{border-color:#F3C7BD;background:var(--red-lt)}
+.kpi.bad .kpi-v{color:var(--red-dk)}
+
+/* HALLAZGO */
+.hallazgo{background:linear-gradient(135deg,var(--dark),#332B25);color:#fff;border-radius:15px;padding:22px}
+.hallazgo .eyebrow{color:rgba(255,255,255,.5)}
+.hallazgo h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-bottom:11px}
+.hallazgo p{color:rgba(255,255,255,.72);font-size:13.5px;margin-bottom:15px}
+.h-stats{display:flex;gap:9px;flex-wrap:wrap}
+.h-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:9px 13px;flex:1;min-width:110px}
+.h-stat b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.h-stat span{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* FUNNEL */
+.funnel{display:flex;align-items:stretch;gap:7px;overflow-x:auto;padding-bottom:6px}
+.f-step{background:var(--surf);border:1px solid var(--border);border-radius:11px;padding:13px;min-width:118px;flex:1;text-align:center}
+.f-step b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.f-step span{font-size:11px;color:var(--grey);display:block;margin-top:3px}
+.f-step.leak{border-color:#F3C7BD;background:var(--red-lt)}
+.f-step.leak b{color:var(--red-dk)}
+.f-arrow{display:flex;align-items:center;color:var(--sand);font-size:17px;flex-shrink:0}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--sand)}
+.tl-item{position:relative;margin-bottom:13px}
+.tl-item::before{content:'';position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--sand);border:2px solid var(--bg)}
+.tl-item.done::before{background:var(--teal)}
+.tl-item.now::before{background:var(--gold);box-shadow:0 0 0 4px var(--gold-lt)}
+.tl-item.next::before{background:var(--surf);border:2px solid var(--blue)}
+.tl-card{background:var(--surf);border:1px solid var(--border);border-radius:11px;padding:13px 15px}
+.tl-item.now .tl-card{border-color:#F2DBA8;background:var(--gold-lt)}
+.tl-item.next .tl-card{border-style:dashed}
+.tl-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:5px}
+.tl-n{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--warm)}
+.tl-d{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--grey);margin-left:auto}
+.tl-t{font-weight:600;font-size:14px;letter-spacing:-.01em}
+.tl-b{font-size:12.5px;color:var(--grey);line-height:1.55}
+.tl-b em{color:var(--ink);font-style:normal;font-weight:500}
+
+/* TAG */
+.tag{display:inline-block;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px;border:1px solid var(--border);color:var(--grey);background:var(--beige);white-space:nowrap}
+.tag.t-red{background:var(--red-lt);border-color:#F3C7BD;color:var(--red-dk)}
+.tag.t-gold{background:var(--gold-lt);border-color:#F2DBA8;color:var(--gold-dk)}
+.tag.t-teal{background:var(--teal-lt);border-color:#BDE3D2;color:var(--teal-dk)}
+.tag.t-blue{background:var(--blue-lt);border-color:#C3D5F0;color:var(--blue-dk)}
+
+/* CUELLO */
+.cuello{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:15px;display:flex;gap:13px}
+.cuello-n{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--warm);flex-shrink:0;width:22px}
+.cuello h4{font-size:14px;font-weight:600;margin-bottom:4px;letter-spacing:-.01em}
+.cuello p{font-size:12.5px;color:var(--grey);line-height:1.55;margin-bottom:8px}
+.cuello .fix{font-size:12.5px;color:var(--teal-dk);font-weight:500}
+.cuello.on{border-color:#F3C7BD;background:var(--red-lt)}
+.cuello.ok{opacity:.6}
+.cuello.ok h4{text-decoration:line-through;text-decoration-color:var(--sand)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surf)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+th{text-align:left;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--grey);padding:11px 13px;border-bottom:1px solid var(--border);font-weight:500;white-space:nowrap}
+td{padding:10px 13px;border-bottom:1px solid var(--beige);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num{font-family:'DM Mono',monospace;white-space:nowrap}
+.up{color:var(--teal-dk);font-weight:500}
+.down{color:var(--red-dk);font-weight:500}
+
+/* RULE */
+.rule{background:var(--surf);border:1px solid var(--border);border-radius:11px;padding:13px 15px}
+.rule .k{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin-bottom:5px}
+.rule .v{font-size:12.5px;line-height:1.55}
+
+/* STACK */
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.st{background:var(--surf);border:1px solid var(--border);border-radius:9px;padding:9px 13px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.st i{font-style:normal;font-size:10.5px;color:var(--grey)}
+.st.ok{border-color:#BDE3D2;background:var(--teal-lt)}
+.st.off{opacity:.55}
+
+.note{background:var(--beige);border-left:3px solid var(--warm);border-radius:0 9px 9px 0;padding:12px 15px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.note b{font-weight:600}
+
+footer{max-width:1040px;margin:44px auto 0;padding:20px 16px 0;border-top:1px solid var(--border);color:var(--grey);font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><div class="brand-dot"></div>Casabliss</div>
+  <nav class="tabs-desktop">
+    <div class="tab on" onclick="sw('panel',this)">🏠 Panel</div>
+    <div class="tab" onclick="sw('roadmap',this)">🗺️ Roadmap</div>
+    <div class="tab" onclick="sw('cuellos',this)">🔻 Cuellos</div>
+    <div class="tab" onclick="sw('metricas',this)">📊 Métricas</div>
+    <div class="tab" onclick="sw('reglas',this)">⚙️ Reglas</div>
+  </nav>
+  <div class="topbar-right">
+    <div class="pill-cycle">CICLO 1 CERRADO · 13/13</div>
+    <div class="mob-btn" id="mob-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </div>
+  </div>
+  <div class="mob-drop" id="mob-drop">
+    <div class="mob-row on" onclick="sw('panel',this,1)">🏠 Panel</div>
+    <div class="mob-row" onclick="sw('roadmap',this,1)">🗺️ Roadmap</div>
+    <div class="mob-row" onclick="sw('cuellos',this,1)">🔻 Cuellos</div>
+    <div class="mob-row" onclick="sw('metricas',this,1)">📊 Métricas</div>
+    <div class="mob-row" onclick="sw('reglas',this,1)">⚙️ Reglas</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ PANEL ============ -->
+<div class="page on" id="panel">
+
+  <div class="block">
+    <div class="eyebrow">Ciclo 1 cerrado · última sesión mié 12 ago 2026</div>
+    <h2 class="sec">Dónde quedamos</h2>
+    <p class="sub">Trece sesiones desde el 20 de mayo. El diagnóstico está completo; la ejecución queda del lado del negocio.</p>
+
+    <div class="grid g4">
+      <div class="kpi good">
+        <div class="kpi-l">CPA hoy</div>
+        <div class="kpi-v">$42–53K</div>
+        <div class="kpi-n">Abril sin asesoría: $112K · promedio histórico $84K</div>
+      </div>
+      <div class="kpi good">
+        <div class="kpi-l">ROAS campaña activa</div>
+        <div class="kpi-v">7×</div>
+        <div class="kpi-n">Cada peso invertido vuelve siete veces</div>
+      </div>
+      <div class="kpi warn">
+        <div class="kpi-l">Tasa de carro</div>
+        <div class="kpi-v">0,71%</div>
+        <div class="kpi-n">Objetivo 2–3%. Es el techo real del sistema</div>
+      </div>
+      <div class="kpi bad">
+        <div class="kpi-l">Margen del negocio</div>
+        <div class="kpi-v">17%</div>
+        <div class="kpi-n">Ticket promedio $395K · venta neta del mes $1,58M</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="hallazgo">
+      <div class="eyebrow">El hallazgo de la sesión 13</div>
+      <h3>El showroom resuelve Santiago. La región no lo toca nunca.</h3>
+      <p>El cliente de Osorno o Concepción jamás va a pisar el showroom, y esas ventas ya existen. Por eso el showroom físico no reemplaza a la web: obliga a lo contrario, a sacar la experiencia del showroom hacia el e-commerce — telas, tacto, zoom, color, video. Segundo quiebre, de Jaime: no migrar a Shopify hasta que Jumpseller sea el cuello real. Hoy el cuello es el showroom, y pagar $3M por cambiar de casa no mueve esa aguja.</p>
+      <div class="h-stats">
+        <div class="h-stat"><b>$112K</b><span>CPA abril · sin asesoría</span></div>
+        <div class="h-stat"><b>$42–53K</b><span>CPA hoy</span></div>
+        <div class="h-stat"><b>–60%</b><span>Costo por venta</span></div>
+        <div class="h-stat"><b>$0</b><span>Migración a Shopify</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Diagnóstico del embudo</div>
+    <h2 class="sec">Todo lo de arriba está sano</h2>
+    <p class="sub">La fuga sigue estando entre el carrito y el pago.</p>
+    <div class="funnel">
+      <div class="f-step"><b>~1.000</b><span>Clics<br>CPC $60–90</span></div>
+      <div class="f-arrow">›</div>
+      <div class="f-step"><b>~800</b><span>Visitas<br>~$100 c/u</span></div>
+      <div class="f-arrow">›</div>
+      <div class="f-step"><b>17</b><span>Carritos<br>~$8M en juego</span></div>
+      <div class="f-arrow">✕</div>
+      <div class="f-step leak"><b>casi 0</b><span>Info de pago<br>no llegan</span></div>
+      <div class="f-arrow">›</div>
+      <div class="f-step"><b>4</b><span>Compras<br>del mes</span></div>
+    </div>
+    <div style="height:11px"></div>
+    <div class="note">Añaden al carrito y no llegan a información de pago. La oferta convence hasta ahí; lo que falta declarar es <b>costo de envío por zona, cuotas y bancos</b>. Recuperar la mitad de esos 17 carritos son <b>~$4M</b> solo con una secuencia de email activa.</div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Lo que sigue</div>
+    <h2 class="sec">Compromisos abiertos</h2>
+    <div class="grid g2">
+      <div class="card">
+        <div class="tag t-gold">Cliente</div>
+        <div style="height:9px"></div>
+        <div class="tl-b">
+          <em>Abrir el showroom</em> — 15 a 20 días desde el 12 de agosto. Pintura y decoración esta semana, productos principales la siguiente (Mónaco, Oslo, Oporto, cama baúl).<br><br>
+          <em>Fotos y video de telas</em> dentro de la ficha de producto: lino, felpa, bucle, impermeabilidad, tacto.<br><br>
+          <em>Pago del trimestre</em> — cierre de agosto.
+        </div>
+      </div>
+      <div class="card">
+        <div class="tag t-blue">Consultoría</div>
+        <div style="height:9px"></div>
+        <div class="tl-b">
+          <em>Reactivar sesiones</em> cuando el showroom esté operativo al 80%.<br><br>
+          <em>Habilitar Google Merchant Center</em> apenas exista dirección física — jala productos a Google de forma orgánica y abre Google Ads.<br><br>
+          <em>Klaviyo</em> como vía de recuperación de carritos, sin depender de la base atrapada en Supabase.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ROADMAP ============ -->
+<div class="page" id="roadmap">
+
+  <div class="block">
+    <div class="eyebrow">Ciclo 1 · 20 may → 12 ago 2026 · completado</div>
+    <h2 class="sec">Las 13 sesiones</h2>
+    <p class="sub">Cada sesión aisló un cuello distinto. El recorrido va de "arreglemos la campaña" a "el problema nunca estuvo en la campaña".</p>
+
+    <div class="tl">
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S01</span><span class="tl-t">Onboarding</span><span class="tl-d">20 may</span></div>
+        <div class="tl-b">Accesos a Meta, Jumpseller y Google Ads. <em>Falta el tag de Analytics</em>: sin medición no hay diagnóstico. Se define el embudo y la estrategia del Cyber.</div>
+        <div style="height:7px"></div><span class="tag">07 Datos y medición</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S02</span><span class="tl-t">Estrategia Cyber</span><span class="tl-d">27 may</span></div>
+        <div class="tl-b">Notion como centro operativo. Sistema de métricas: inversión, CAC, ROAS. El CAC de la campaña anterior era <em>$190.000</em>. Reframe: <em>la publicidad vende la web, no el producto</em>.</div>
+        <div style="height:7px"></div><span class="tag">07 Datos y medición</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S03</span><span class="tl-t">Revisión Cyber + recompra</span><span class="tl-d">3 jun</span></div>
+        <div class="tl-b">Venta cerrada en Osorno pese al costo de despacho, resuelta con garantía y llamada telefónica. Primera señal de que la región compra sin tocar el producto.</div>
+        <div style="height:7px"></div><span class="tag">06 Retención y recompra</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S04</span><span class="tl-t">Matriz de seguimiento</span><span class="tl-d">10 jun</span></div>
+        <div class="tl-b">El <em>70% de las ventas están asistidas por WhatsApp</em>. CVR 0,17% contra un objetivo de 2–3%. $27M en carritos abandonados en 90 días, por dudas de tela y envío que la ficha no resuelve.</div>
+        <div style="height:7px"></div><span class="tag t-red">02 Conversión</span> <span class="tag">07 Datos</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S05</span><span class="tl-t">Auditoría de chats</span><span class="tl-d">18 jun</span></div>
+        <div class="tl-b">Se leen los WhatsApp uno por uno. <em>Ningún chat mencionó las cuotas.</em> El freno real de cierre es que el cliente pide ver el showroom, y no existe.</div>
+        <div style="height:7px"></div><span class="tag t-red">05 Operación</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S06</span><span class="tl-t">Creativo vs. oferta</span><span class="tl-d">24 jun</span></div>
+        <div class="tl-b">El video tenía mejor CTR (3,82% vs 2,55%) pero no llevaba oferta; el estático con 10% vendió igual. <em>El 40% de descuento ya existía en la tienda y no se comunicaba en el anuncio.</em></div>
+        <div style="height:7px"></div><span class="tag t-gold">04 Oferta y precio</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S07</span><span class="tl-t">Estructura de campaña</span><span class="tl-d">2 jul</span></div>
+        <div class="tl-b">Fuera las campañas con fecha de término: presupuesto diario continuo para no matar el aprendizaje. Se consolidan audiencias en un público amplio y el mensaje va en el creativo.</div>
+        <div style="height:7px"></div><span class="tag">01 Adquisición</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S08</span><span class="tl-t">Limpieza de atribución</span><span class="tl-d">8 jul</span></div>
+        <div class="tl-b"><em>El CPA real de Santiago es $122K, no $61K.</em> Una de las dos ventas del mes vino de región sin pauta. No se puede escalar sobre un ROAS que miente.</div>
+        <div style="height:7px"></div><span class="tag">07 Datos y medición</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S09</span><span class="tl-t">Canal propio bloqueado</span><span class="tl-d">15 jul</span></div>
+        <div class="tl-b">Ventas estancadas al pausar Meta: el tráfico cayó de ~100 a 40–65 visitas diarias. <em>La base de emails de la ruleta quedó atrapada en Supabase</em>, lo que impide email marketing y fuerza la dependencia de WhatsApp.</div>
+        <div style="height:7px"></div><span class="tag">07 Datos</span> <span class="tag">06 Retención</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S10</span><span class="tl-t">El anuncio caduca, la PDP no</span><span class="tl-d">22 jul</span></div>
+        <div class="tl-b">Cada duda que termina en WhatsApp es una fuga de CRO que debió resolverse en la ficha. <em>Con el CVR en 0,19%, crear el anuncio n.º 25 rinde menos que arreglar la página.</em></div>
+        <div style="height:7px"></div><span class="tag t-red">02 Conversión</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S11</span><span class="tl-t">La campaña es el vehículo</span><span class="tl-d">29 jul</span></div>
+        <div class="tl-b">La campaña más rentable del historial (junio: CPA $30K, ROAS 23) no ganó por cómo estaba armada — ganó por la oferta del evento. <em>La oferta es la palanca.</em> Y los 17 carritos valen ~$8M.</div>
+        <div style="height:7px"></div><span class="tag t-gold">04 Oferta y precio</span>
+      </div></div>
+
+      <div class="tl-item done"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S12</span><span class="tl-t">El motor sigue roto en el mismo punto</span><span class="tl-d">7 ago</span></div>
+        <div class="tl-b">Con 4.552 sesiones y 0,57% de carro: duplicar esa tasa triplicaría la venta sin invertir un peso más, y el CPA caería de ~$50K a ~$17.500. <em>La mejora de carro→venta fue del Black Week, no de la web.</em></div>
+        <div style="height:7px"></div><span class="tag t-red">02 Conversión</span> <span class="tag">10 Founder</span>
+      </div></div>
+
+      <div class="tl-item now"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S13</span><span class="tl-t">Nextsteps + renovación</span><span class="tl-d">12 ago</span></div>
+        <div class="tl-b">Primera sesión con Jaime presente. Se decide <em>no migrar a Shopify</em> y se renueva por tres meses más. El showroom se abre en 15–20 días.</div>
+        <div style="height:7px"></div><span class="tag t-red">05 Operación</span> <span class="tag t-teal">🟢 Renueva</span>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Ciclo 2 · 12 semanas · arranca al abrir el showroom</div>
+    <h2 class="sec">Lo que viene</h2>
+    <p class="sub">El orden no es negociable: primero se cierra el cuello que ya está identificado, después se escala. Escalar sobre un embudo roto solo quema plata más rápido.</p>
+
+    <div class="tl">
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S14–15</span><span class="tl-t">Showroom que cierra, no que muestra</span></div>
+        <div class="tl-b">Guion de atención presencial y manejo de objeciones en sala. <em>Quien entra al showroom no sale sin decisión.</em> Se instala la métrica: visitas → cierre. Riesgo declarado: el showroom trae su propio cuello si nadie sabe cerrar ahí.</div>
+        <div style="height:7px"></div><span class="tag t-blue">05 Operación</span> <span class="tag t-blue">03 Closing</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S16–17</span><span class="tl-t">Sacar el showroom a la web</span></div>
+        <div class="tl-b">Fotos y video de telas, tacto, zoom, color por variante dentro de la PDP. Es lo único que sirve al cliente de región, que hoy compra a ciegas. Meta: <em>tasa de carro de 0,71% a 1,5%</em>.</div>
+        <div style="height:7px"></div><span class="tag t-blue">02 Conversión</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S18</span><span class="tl-t">Cerrar la fuga del checkout</span></div>
+        <div class="tl-b">Declarar costo de envío por zona, cuotas y bancos <em>antes</em> del pago. Es el tramo donde hoy se pierden ~$8M en carritos.</div>
+        <div style="height:7px"></div><span class="tag t-blue">02 Conversión</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S19–20</span><span class="tl-t">Canal propio: recuperación de carritos</span></div>
+        <div class="tl-b">Klaviyo activo con secuencia de abandono. Se desbloquea o se abandona la base atrapada en Supabase — arrastra desde la sesión 9. <em>~$4M recuperables.</em></div>
+        <div style="height:7px"></div><span class="tag t-blue">06 Retención</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S21</span><span class="tl-t">Google Merchant + Google Ads</span></div>
+        <div class="tl-b">Con dirección física habilitada, Merchant Center jala el catálogo a Google sin costo. Recién acá se abre un canal nuevo — con el embudo ya arreglado, no antes.</div>
+        <div style="height:7px"></div><span class="tag t-blue">01 Adquisición</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S22</span><span class="tl-t">Prueba social</span></div>
+        <div class="tl-b">Reseñas y video de clientes reales. Hoy hay cero de las ventas del mes. Sin prueba, cada venta se pelea de nuevo desde cero.</div>
+        <div style="height:7px"></div><span class="tag t-blue">02 Conversión</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S23–24</span><span class="tl-t">Escalar con CPA controlado</span></div>
+        <div class="tl-b">Subir presupuesto 20–25% cada 3–5 días con la regla ya conocida. La escala multiplica lo que funciona; no rescata lo que no. Se reinvierte el margen, no capital nuevo.</div>
+        <div style="height:7px"></div><span class="tag t-blue">01 Adquisición</span>
+      </div></div>
+
+      <div class="tl-item next"><div class="tl-card">
+        <div class="tl-head"><span class="tl-n">S25</span><span class="tl-t">Cierre y transferencia</span></div>
+        <div class="tl-b">Todo lo construido queda documentado y operable sin la consultoría. Revisión de Shopify solo si a esta altura Jumpseller es el cuello real.</div>
+        <div style="height:7px"></div><span class="tag t-blue">08 Estructura</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CUELLOS ============ -->
+<div class="page" id="cuellos">
+  <div class="block">
+    <div class="eyebrow">Estado al cierre del ciclo 1</div>
+    <h2 class="sec">Cuellos de botella</h2>
+    <p class="sub">Tachados los resueltos. El orden es de arriba hacia abajo: no se toca el siguiente hasta cerrar el de encima.</p>
+
+    <div class="grid" style="gap:11px">
+      <div class="cuello on">
+        <div class="cuello-n">01</div>
+        <div>
+          <h4>Showroom físico</h4>
+          <p>El cliente de Santiago pide ver y tocar antes de gastar $600.000. Sin espacio, la venta se quema en el chat. El taller no transmite confianza: la gente entra y no siente que compra comodidad.</p>
+          <div class="fix">→ Abre en 15–20 días desde el 12 de agosto, al 80% de capacidad</div>
+        </div>
+      </div>
+
+      <div class="cuello on">
+        <div class="cuello-n">02</div>
+        <div>
+          <h4>Fuga entre carrito y checkout</h4>
+          <p>17 carritos por ~$8M. Añaden al carrito y no llegan a información de pago. Falta declarar envío por zona, cuotas y bancos antes de pedir la tarjeta.</p>
+          <div class="fix">→ ~$4M recuperables con una secuencia de email activa</div>
+        </div>
+      </div>
+
+      <div class="cuello on">
+        <div class="cuello-n">03</div>
+        <div>
+          <h4>La PDP no resuelve la duda</h4>
+          <p>Cada mensaje de WhatsApp es información que debió estar en la ficha: tela, peso, dimensiones, personalización, garantía, despacho. Con CVR en 0,19%, subirlo a 1–3% duplica o triplica la venta con el tráfico ya pagado.</p>
+          <div class="fix">→ Foto y video de telas dentro de la ficha, no en el anuncio</div>
+        </div>
+      </div>
+
+      <div class="cuello on">
+        <div class="cuello-n">04</div>
+        <div>
+          <h4>Base de emails atrapada en Supabase</h4>
+          <p>La lista capturada por la ruleta de descuento es inaccesible. Arrastra desde la sesión 9 y bloquea el único canal que no se paga.</p>
+          <div class="fix">→ Klaviyo como vía de recuperación, sin depender de esa base</div>
+        </div>
+      </div>
+
+      <div class="cuello ok">
+        <div class="cuello-n">05</div>
+        <div>
+          <h4>La oferta always-on era solo un porcentaje</h4>
+          <p>Sin incentivo armado ni umbral de envío gratis. Resuelto en la sesión 11: la oferta es la palanca, no la campaña.</p>
+          <div class="fix">✓ Diagnosticado y comunicado</div>
+        </div>
+      </div>
+
+      <div class="cuello ok">
+        <div class="cuello-n">06</div>
+        <div>
+          <h4>Presupuesto guiado por la puntuación de Meta</h4>
+          <p>Se subía $1.000 diarios siguiendo un número que baja solo al editar y no es señal válida.</p>
+          <div class="fix">✓ Corregido en la sesión 11</div>
+        </div>
+      </div>
+
+      <div class="cuello ok">
+        <div class="cuello-n">07</div>
+        <div>
+          <h4>Atribución sucia</h4>
+          <p>El CPA aparente escondía ventas de región sin pauta: $61K declarado contra $122K real en Santiago.</p>
+          <div class="fix">✓ Limpiado en la sesión 8</div>
+        </div>
+      </div>
+
+      <div class="cuello ok">
+        <div class="cuello-n">08</div>
+        <div>
+          <h4>Migración a Shopify</h4>
+          <p>$3.000.000 por cambiar de plataforma cuando el cuello está en otro lado. Decisión de Jaime en la sesión 13: se sigue con Jumpseller hasta que la plataforma sea el freno real.</p>
+          <div class="fix">✓ Descartado con criterio, no postergado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MÉTRICAS ============ -->
+<div class="page" id="metricas">
+  <div class="block">
+    <div class="eyebrow">Antes y después</div>
+    <h2 class="sec">El recorrido en números</h2>
+    <p class="sub">Abril es la línea base: el mes sin asesoría.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Métrica</th><th>Abril (sin asesoría)</th><th>Hoy</th><th>Movimiento</th></tr></thead>
+        <tbody>
+          <tr><td>Costo por venta (CPA)</td><td class="num">$112.000</td><td class="num">$42.000–53.000</td><td class="up">−60%</td></tr>
+          <tr><td>CPA promedio histórico</td><td class="num">$84.000</td><td class="num">$53.000</td><td class="up">−37%</td></tr>
+          <tr><td>ROAS campaña activa</td><td class="num">—</td><td class="num">7×</td><td class="up">sobre break-even 3</td></tr>
+          <tr><td>Tasa de carro</td><td class="num">0,17%</td><td class="num">0,71%</td><td class="up">+318%</td></tr>
+          <tr><td>CVR del sitio</td><td class="num">0,19%</td><td class="num">0,19%</td><td class="down">sin cambio</td></tr>
+          <tr><td>Ticket promedio</td><td class="num">—</td><td class="num">$395.000</td><td>—</td></tr>
+          <tr><td>Margen del negocio</td><td class="num">—</td><td class="num">17%</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Últimos 30 días</div>
+    <h2 class="sec">Estado actual</h2>
+    <div class="grid g3">
+      <div class="kpi"><div class="kpi-l">Inversión del mes</div><div class="kpi-v">$215K</div><div class="kpi-n">4 ventas registradas</div></div>
+      <div class="kpi"><div class="kpi-l">Venta neta</div><div class="kpi-v">$1,58M</div><div class="kpi-n">Solo e-commerce; falta sumar la línea offline</div></div>
+      <div class="kpi"><div class="kpi-l">Costo por venta</div><div class="kpi-v">$53K</div><div class="kpi-n">Contra promedio histórico de $84K</div></div>
+      <div class="kpi"><div class="kpi-l">Carritos abiertos</div><div class="kpi-v">17</div><div class="kpi-n">~$8M en juego · ~$4M recuperables</div></div>
+      <div class="kpi"><div class="kpi-l">WhatsApp del mes</div><div class="kpi-v">22</div><div class="kpi-n">Cada uno = una duda que la web no resolvió</div></div>
+      <div class="kpi"><div class="kpi-l">Reseñas publicadas</div><div class="kpi-v">0</div><div class="kpi-n">De las ventas del mes. Prueba social en cero</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="note"><b>Cómo leer esto.</b> Compárate siempre contra tu propio promedio acumulado, no contra el mes anterior. Un mes bueno puede ser un evento (Black Week) y no una mejora del sistema — eso ya pasó en la sesión 12 y por poco se lee como progreso.</div>
+  </div>
+</div>
+
+<!-- ============ REGLAS ============ -->
+<div class="page" id="reglas">
+  <div class="block">
+    <div class="eyebrow">Vigentes · no se negocian sesión a sesión</div>
+    <h2 class="sec">Reglas operativas</h2>
+    <div class="grid g2">
+      <div class="rule"><div class="k">Análisis</div><div class="v">Siempre con el preset "Análisis e-commerce", nunca con las columnas por defecto.</div></div>
+      <div class="rule"><div class="k">Decisión</div><div class="v">Solo compras, CPA y ROAS. Todo lo demás es contexto. La puntuación de Meta se ignora.</div></div>
+      <div class="rule"><div class="k">Presupuesto</div><div class="v">+20–25% cada 3–5 días, nunca diario. Dejar correr el período completo.</div></div>
+      <div class="rule"><div class="k">Jerarquía de cambios</div><div class="v">Se apagan anuncios → luego conjuntos → la campaña nunca, solo su presupuesto.</div></div>
+      <div class="rule"><div class="k">Creativos nuevos</div><div class="v">Nunca a una campaña activa: conjunto nuevo, para no reiniciar el aprendizaje.</div></div>
+      <div class="rule"><div class="k">Foco de producto</div><div class="v">Top 5 rentable. La cama baúl primero hasta que rinda, después la segunda.</div></div>
+      <div class="rule"><div class="k">Oferta</div><div class="v">Se valida contra el margen antes de publicar: ceder 10% sube el break-even.</div></div>
+      <div class="rule"><div class="k">Atribución</div><div class="v">UTM en toda URL de anuncio: source, medium, campaign, content.</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Herramientas</div>
+    <h2 class="sec">Stack</h2>
+    <div class="stack">
+      <div class="st ok">Jumpseller <i>plataforma · se mantiene</i></div>
+      <div class="st ok">Meta Ads <i>campaña activa</i></div>
+      <div class="st ok">Preset Análisis e-commerce <i>configurado</i></div>
+      <div class="st ok">3 públicos personalizados <i>creados</i></div>
+      <div class="st">Klaviyo <i>por activar · recuperación de carritos</i></div>
+      <div class="st">Google Merchant Center <i>al abrir showroom</i></div>
+      <div class="st">Google Ads <i>después de Merchant</i></div>
+      <div class="st off">WhatsApp <i>fuera de la pauta</i></div>
+      <div class="st off">Ruleta de emails <i>atrapada en Supabase</i></div>
+      <div class="st off">Shopify <i>descartado — sesión 13</i></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="note"><b>El límite del formato.</b> Esto es consultoría: el diagnóstico y el sistema se entregan acá; la ejecución vive en el negocio. Lo que no se ejecuta no se mueve, y ninguna sesión adicional lo compensa.</div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <div>Casabliss × Private Build · Panel de consultoría</div>
+  <div>Ciclo 1 cerrado · sesión 13 · 12 ago 2026</div>
+</footer>
+
+<script>
+function sw(id,el,mob){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.mob-row').forEach(t=>t.classList.remove('on'));
+  var i=['panel','roadmap','cuellos','metricas','reglas'].indexOf(id);
+  document.querySelectorAll('.tab')[i].classList.add('on');
+  document.querySelectorAll('.mob-row')[i].classList.add('on');
+  if(mob) document.getElementById('mob-drop').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('mob-btn').onclick=function(){
+  document.getElementById('mob-drop').classList.toggle('open');
+};
+</script>
+</body>
+</html>
